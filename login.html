@@ -64,17 +64,18 @@
 
                     <label for="password">Password</label>
 
-                    <input
+<div class="password-container">
+    <input
+        type="password"
+        id="password"
+        placeholder="Enter your password"
+        required
+    >
 
-                        type="password"
-
-                        id="password"
-
-                        placeholder="Enter your password"
-
-                        required
-
-                    >
+    <button type="button" id="togglePassword">
+        Show
+    </button>
+</div>
 
                     <div class="login-options">
 
@@ -89,7 +90,8 @@
                     </div>
 
                     <button type="submit">LOGIN</button>
-
+                    
+                    <p id="loginMessage"></p>
                 </form>
 
                 <p class="register-link">
