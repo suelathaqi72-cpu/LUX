@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | LUX Rent a Car</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cars.html">Our Cars</a>
+            <a href="booking.html">Bookings</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="contactus.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="register-section">
+
+            <div class="register-container">
+
+                <h1>Create Account</h1>
+                <p>Join LUX Rent a Car today</p>
+
+                <form id="registerForm">
+
+                    <label for="firstName">First Name</label>
+                    <input
+                        type="text"
+                        id="firstName"
+                        placeholder="Enter your first name"
+                        required
+                    >
+
+                    <label for="lastName">Last Name</label>
+                    <input
+                        type="text"
+                        id="lastName"
+                        placeholder="Enter your last name"
+                        required
+                    >
+
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter your phone number"
+                        required
+                    >
+
+                    <label for="registerEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <label for="registerPassword">Password</label>
+                    <div class="register-password-container">
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Create a password"
+                            minlength="6"
+                            required
+                        >
+                        <button type="button" id="toggleRegisterPassword">
+                            Show
+                        </button>
+                    </div>
+
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="register-password-container">
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm your password"
+                            required
+                        >
+                        <button type="button" id="toggleConfirmPassword">
+                            Show
+                        </button>
+                    </div>
+
+                    <div class="register-options">
+                        <label>
+                            <input type="checkbox" id="terms" required>
+                            I agree to the Terms and Conditions
+                        </label>
+                    </div>
+
+                    <button type="submit">CREATE ACCOUNT</button>
+
+                    <p id="registerMessage"></p>
+
+                </form>
+
+                <p class="login-link">
+                    Already have an account?
+                    <a href="login.html">Login Here</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>LUX Rent a Car. Where Comfort Meets Luxury.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
