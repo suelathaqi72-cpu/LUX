@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LUX - Booking</title>
+    <link rel="stylesheet" href="CSS/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="cars.html">Our Cars</a>
+        <a href="booking.html">Bookings</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="contactus.html">Contact us</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="booking-section">
+        <h1>Book Your Car</h1>
+        <p>Complete the form below to reserve your vehicle.</p>
+
+        <form id="booking-form" class="booking-form" method="post">
+          <h2>Personal Information</h2>
+
+          <label for="fullname">Full Name</label>
+          <input
+            type="text"
+            id="fullname"
+            name="fullname"
+            placeholder="Enter your full name"
+            required
+          />
+
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+          />
+
+          <label for="phone">Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Enter your phone number"
+            required
+          />
+
+          <h2>Driver Information</h2>
+
+          <label for="license-number">Driving License Number:</label>
+          <input
+            type="text"
+            id="license-number"
+            name="license-number"
+            placeholder="Enter your license number"
+            required
+          />
+
+          <label for="license-country">Country of Issue:</label>
+          <input
+            type="text"
+            id="license-country"
+            name="license-country"
+            placeholder="Enter country"
+            required
+          />
+
+          <label for="license-expiry">License Expiry Date:</label>
+          <input
+            type="date"
+            id="license-expiry"
+            name="license-expiry"
+            required
+          />
+
+          <h2>Rental Details</h2>
+
+          <label for="pickup-date">Pick-up Date</label>
+          <input type="date" id="pickup-date" name="pickup-date" required />
+
+          <label for="return-date">Return Date</label>
+          <input type="date" id="return-date" name="return-date" required />
+
+          <label for="pickup-location">Pick-up Location</label>
+          <select id="pickup-location" name="pickup-location" required>
+            <option value="">Select location</option>
+            <option value="Deçan">Deçan</option>
+            <option value="Gjakovë">Gjakovë</option>
+            <option value="Gllogoc">Gllogoc</option>
+            <option value="Gjilan">Gjilan</option>
+            <option value="Dragash">Dragash</option>
+            <option value="Istog">Istog</option>
+            <option value="Kaçanik">Kaçanik</option>
+            <option value="Klinë">Klinë</option>
+            <option value="Fushë Kosovë">Fushë Kosovë</option>
+            <option value="Kamenicë">Kamenicë</option>
+            <option value="Mitrovicë">Mitrovicë</option>
+            <option value="Leposaviq">Leposaviq</option>
+            <option value="Lipjan">Lipjan</option>
+            <option value="Novobërdë">Novobërdë</option>
+            <option value="Obiliq">Obiliq</option>
+            <option value="Rahovec">Rahovec</option>
+            <option value="Pejë">Pejë</option>
+            <option value="Podujevë">Podujevë</option>
+            <option value="Prishtinë">Prishtinë</option>
+            <option value="Prizren">Prizren</option>
+            <option value="Skenderaj">Skenderaj</option>
+            <option value="Shtime">Shtime</option>
+            <option value="Shtërpcë">Shtërpcë</option>
+            <option value="Suharekë">Suharekë</option>
+            <option value="Ferizaj">Ferizaj</option>
+            <option value="Viti">Viti</option>
+            <option value="Vushtrri">Vushtrri</option>
+            <option value="Zubin Potok">Zubin Potok</option>
+            <option value="Zveçan">Zveçan</option>
+            <option value="Malishevë">Malishevë</option>
+            <option value="Junik">Junik</option>
+            <option value="Mamushë">Mamushë</option>
+            <option value="Hani i Elezit">Hani i Elezit</option>
+            <option value="Graçanicë">Graçanicë</option>
+            <option value="Ranillug">Ranillug</option>
+            <option value="Partesh">Partesh</option>
+            <option value="Kllokot">Kllokot</option>
+          </select>
+
+          <label for="return-location">Return Location</label>
+          <select id="return-location" name="return-location" required>
+            <option value="">Select return location</option>
+            <option value="Deçan">Deçan</option>
+            <option value="Gjakovë">Gjakovë</option>
+            <option value="Gllogoc">Gllogoc</option>
+            <option value="Gjilan">Gjilan</option>
+            <option value="Dragash">Dragash</option>
+            <option value="Istog">Istog</option>
+            <option value="Kaçanik">Kaçanik</option>
+            <option value="Klinë">Klinë</option>
+            <option value="Fushë Kosovë">Fushë Kosovë</option>
+            <option value="Kamenicë">Kamenicë</option>
+            <option value="Mitrovicë">Mitrovicë</option>
+            <option value="Leposaviq">Leposaviq</option>
+            <option value="Lipjan">Lipjan</option>
+            <option value="Novobërdë">Novobërdë</option>
+            <option value="Obiliq">Obiliq</option>
+            <option value="Rahovec">Rahovec</option>
+            <option value="Pejë">Pejë</option>
+            <option value="Podujevë">Podujevë</option>
+            <option value="Prishtinë">Prishtinë</option>
+            <option value="Prizren">Prizren</option>
+            <option value="Skenderaj">Skenderaj</option>
+            <option value="Shtime">Shtime</option>
+            <option value="Shtërpcë">Shtërpcë</option>
+            <option value="Suharekë">Suharekë</option>
+            <option value="Ferizaj">Ferizaj</option>
+            <option value="Viti">Viti</option>
+            <option value="Vushtrri">Vushtrri</option>
+            <option value="Zubin Potok">Zubin Potok</option>
+            <option value="Zveçan">Zveçan</option>
+            <option value="Malishevë">Malishevë</option>
+            <option value="Junik">Junik</option>
+            <option value="Mamushë">Mamushë</option>
+            <option value="Hani i Elezit">Hani i Elezit</option>
+            <option value="Graçanicë">Graçanicë</option>
+            <option value="Ranillug">Ranillug</option>
+            <option value="Partesh">Partesh</option>
+            <option value="Kllokot">Kllokot</option>
+          </select>
+
+          <label for="selected-car">Select Your Car</label>
+          <select id="selected-car" name="selected-car" required>
+            <option value="">Choose a car</option>
+            <option value="Mercedes-Benz S-Class">Mercedes-Benz S-Class</option>
+            <option value="Audi A4">Audi A4</option>
+            <option value="Renault Megane">Renault Megane</option>
+            <option value="Golf 8">Golf 8</option>
+            <option value="BMW 530">BMW 530</option>
+            <option value="Range Rover L460">Range Rover L460</option>
+            <option value="Mercedes-AMG G 63">Mercedes-AMG G 63</option>
+            <option value="Toyota Corolla">Toyota Corolla</option>
+            <option value="BMW X5">BMW X5</option>
+          </select>
+
+          <h2>Payment Method</h2>
+
+          <label for="payment">Choose Payment Method</label>
+          <select id="payment" name="payment" required>
+            <option value="">Select payment method</option>
+            <option value="Cash">Cash</option>
+            <option value="Card">Credit / Debit Card</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+
+          <div class="price-summary">
+            <h2>Rental Summary</h2>
+            <p>Price per day: <span id="daily-price">0€</span></p>
+            <p>Total rental days: <span id="total-days">0</span></p>
+            <h3>Total Price: <span id="total-price">0€</span></h3>
+          </div>
+
+          <div class="booking-terms">
+            <label>
+              <input type="checkbox" id="terms" name="terms" required />
+              I agree to the Terms and Conditions.
+            </label>
+          </div>
+
+          <button type="submit" class="confirm-btn">Confirm Booking</button>
+        </form>
+
+        <div id="booking-confirmation" class="booking-confirmation" hidden>
+          <h1>Booking Confirmed!</h1>
+
+          <p>Thank you for choosing LUX Rent a Car.</p>
+
+          <h2>Reservation Details</h2>
+
+          <p>Car: <span id="confirm-car"></span></p>
+          <p>Pickup Date: <span id="confirm-pickup"></span></p>
+          <p>Return Date: <span id="confirm-return"></span></p>
+          <p>Total Days: <span id="confirm-days"></span></p>
+          <p>Total Price: <span id="confirm-price"></span></p>
+
+          <p>We look forward to serving you!</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
