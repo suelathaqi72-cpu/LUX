@@ -1,121 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Login | LUX Rent a Car</title>
 
-    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/style.css" />
+  </head>
 
-</head>
-
-<body>
-
+  <body>
     <header>
+      <nav>
+        <a href="index.html">Home</a>
 
-        <nav>
+        <a href="cars.html">Our Cars</a>
 
-            <a href="index.html">Home</a>
+        <a href="booking.html">Bookings</a>
 
-            <a href="cars.html">Our Cars</a>
+        <a href="login.html">Login</a>
 
-            <a href="booking.html">Bookings</a>
+        <a href="register.html">Register</a>
 
-            <a href="login.html">Login</a>
-
-            <a href="register.html">Register</a>
-
-            <a href="contactus.html">Contact Us</a>
-
-        </nav>
-
+        <a href="contactus.html">Contact Us</a>
+      </nav>
     </header>
 
     <main>
+      <section class="login-section">
+        <div class="login-container">
+          <h1>Welcome Back</h1>
 
-        <section class="login-section">
+          <p>Login to your LUX account</p>
 
-            <div class="login-container">
+          <form id="loginForm">
+            <label for="email">Email Address</label>
 
-                <h1>Welcome Back</h1>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              required
+            />
 
-                <p>Login to your LUX account</p>
+            <label for="password">Password</label>
 
-                <form id="loginForm">
+            <div class="password-container">
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+              />
 
-                    <label for="email">Email Address</label>
-
-                    <input
-
-                        type="email"
-
-                        id="email"
-
-                        placeholder="Enter your email"
-
-                        required
-
-                    >
-
-                    <label for="password">Password</label>
-
-<div class="password-container">
-    <input
-        type="password"
-        id="password"
-        placeholder="Enter your password"
-        required
-    >
-
-    <button type="button" id="togglePassword">
-        Show
-    </button>
-</div>
-
-                    <div class="login-options">
-
-                        <label>
-
-                            <input type="checkbox" id="remember">
-
-                            Remember Me
-
-                        </label>
-
-                    </div>
-
-                    <button type="submit">LOGIN</button>
-                    
-                    <p id="loginMessage"></p>
-                </form>
-
-                <p class="register-link">
-
-                    Don't have an account?
-
-                    <a href="register.html">Create Account</a>
-
-                </p>
-
+              <button type="button" id="togglePassword">Show</button>
             </div>
 
-        </section>
+            <div class="login-options">
+              <label>
+                <input type="checkbox" id="remember" />
 
+                Remember Me
+              </label>
+            </div>
+
+            <button type="submit">LOGIN</button>
+
+            <p id="loginMessage"></p>
+          </form>
+
+          <p class="register-link">
+            Don't have an account?
+
+            <a href="register.html">Create Account</a>
+          </p>
+        </div>
+      </section>
     </main>
 
     <footer>
-
-        <p>LUX Rent a Car. Where Comfort Meets Luxury.</p>
-
+      <p>LUX Rent a Car. Where Comfort Meets Luxury.</p>
     </footer>
 
     <script src="js/script.js"></script>
-
-</body>
-
+  </body>
 </html>

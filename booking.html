@@ -76,19 +76,35 @@
 
           <label for="license-expiry">License Expiry Date:</label>
           <input
-            type="date"
+            type="text"
             id="license-expiry"
             name="license-expiry"
+            placeholder="DD/MM/YYYY"
+            maxlength="10"
             required
           />
 
           <h2>Rental Details</h2>
 
           <label for="pickup-date">Pick-up Date</label>
-          <input type="date" id="pickup-date" name="pickup-date" required />
+          <input
+            type="text"
+            id="pickup-date"
+            name="pickup-date"
+            placeholder="DD/MM/YYYY"
+            maxlength="10"
+            required
+          />
 
           <label for="return-date">Return Date</label>
-          <input type="date" id="return-date" name="return-date" required />
+          <input
+            type="text"
+            id="return-date"
+            name="return-date"
+            placeholder="DD/MM/YYYY"
+            maxlength="10"
+            required
+          />
 
           <label for="pickup-location">Pick-up Location</label>
           <select id="pickup-location" name="pickup-location" required>
@@ -200,6 +216,7 @@
 
           <div class="price-summary">
             <h2>Rental Summary</h2>
+            <p>Selected Color: <span id="selected-color">Not selected</span></p>
             <p>Price per day: <span id="daily-price">0€</span></p>
             <p>Total rental days: <span id="total-days">0</span></p>
             <h3>Total Price: <span id="total-price">0€</span></h3>
@@ -223,6 +240,7 @@
           <h2>Reservation Details</h2>
 
           <p>Car: <span id="confirm-car"></span></p>
+          <p>Color: <span id="confirm-color"></span></p>
           <p>Pickup Date: <span id="confirm-pickup"></span></p>
           <p>Return Date: <span id="confirm-return"></span></p>
           <p>Total Days: <span id="confirm-days"></span></p>

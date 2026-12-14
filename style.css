@@ -782,3 +782,237 @@ footer {
     font-size: 15px;
   }
 }
+
+/* HOME PAGE - BENTLEY IMAGE */
+
+.hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 750px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 30px rgba(212, 175, 55, 0.2));
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 800px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 6%;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-image img {
+    max-width: 550px;
+  }
+}
+
+/* HERO FINAL ADJUSTMENTS */
+
+.hero h1 {
+  text-align: left;
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.hero-description {
+  text-align: left;
+}
+
+.hero-image img {
+  max-width: 850px;
+  width: 115%;
+  transform: translateX(15px);
+}
+
+@media (max-width: 800px) {
+  .hero h1,
+  .hero-description {
+    text-align: center;
+  }
+
+  .hero-image img {
+    width: 100%;
+    transform: none;
+  }
+}
+
+/* WHY CHOOSE LUX SECTION */
+
+.why-lux {
+  padding: 80px 8%;
+  text-align: center;
+  background-color: #111111;
+}
+
+.why-lux h2 {
+  color: #d4af37;
+  font-size: 32px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.why-subtitle {
+  color: #cccccc;
+  font-size: 16px;
+  margin-bottom: 45px;
+}
+
+.benefits-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.benefit-card {
+  background: linear-gradient(145deg, #222222, #151515);
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  padding: 35px 25px;
+  transition: 0.3s;
+}
+
+.benefit-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+}
+
+.benefit-card h3 {
+  color: #d4af37;
+  font-size: 21px;
+  margin-bottom: 18px;
+}
+
+.benefit-card p {
+  color: #cccccc;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+  .benefits-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .benefits-container {
+    grid-template-columns: 1fr;
+  }
+
+  .why-lux h2 {
+    font-size: 26px;
+  }
+}
+
+/* LUX FOOTER */
+
+.lux-footer {
+  background: linear-gradient(135deg, #1c1c1c, #080808);
+  border-top: 2px solid #d4af37;
+  padding: 50px 8% 0;
+  margin-top: 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.footer-about img {
+  width: 120px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.footer-about p,
+.footer-contact p {
+  color: #cccccc;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+  color: #d4af37;
+  margin-bottom: 20px;
+  font-size: 19px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: #cccccc;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #d4af37;
+  padding-left: 5px;
+}
+
+.footer-bottom {
+  border-top: 1px solid #444;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.footer-bottom p {
+  color: #999999;
+  font-size: 13px;
+}
+
+@media (max-width: 750px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .footer-links {
+    align-items: center;
+  }
+}

@@ -1,7 +1,5 @@
 console.log("LUX Rent a Car is working!");
 
-// SHOW / HIDE PASSWORD
-
 const togglePassword = document.getElementById("togglePassword");
 const password = document.getElementById("password");
 
@@ -16,8 +14,17 @@ if (togglePassword && password) {
     }
   });
 }
-// LOGIN FORM VALIDATION
 
+if (window.location.pathname.endsWith("booking.html")) {
+  const loggedInUser = localStorage.getItem("luxLoggedInUser");
+
+  if (!loggedInUser) {
+    const currentBooking = window.location.search;
+
+    window.location.href =
+      "login.html?redirect=booking.html" + encodeURIComponent(currentBooking);
+  }
+}
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
@@ -29,7 +36,6 @@ if (loginForm) {
 
     const message = document.getElementById("loginMessage");
 
-    // Get registered user from LocalStorage
     const savedUser = JSON.parse(localStorage.getItem("luxUser"));
 
     if (!savedUser) {
@@ -38,12 +44,10 @@ if (loginForm) {
       return;
     }
 
-    // Check login credentials
     if (email === savedUser.email && password === savedUser.password) {
       message.textContent = "Login successful! Welcome to LUX.";
       message.style.color = "#4CAF50";
 
-      // Save logged-in user
       localStorage.setItem(
         "luxLoggedInUser",
         JSON.stringify({
@@ -53,9 +57,16 @@ if (loginForm) {
         }),
       );
 
-      // Redirect to homepage
       setTimeout(function () {
-        window.location.href = "index.html";
+        const redirectPage = new URLSearchParams(window.location.search).get(
+          "redirect",
+        );
+
+        if (redirectPage) {
+          window.location.href = redirectPage;
+        } else {
+          window.location.href = "index.html";
+        }
       }, 1000);
     } else {
       message.textContent = "Incorrect email or password.";
@@ -63,7 +74,6 @@ if (loginForm) {
     }
   });
 }
-// REGISTER PAGE - SHOW / HIDE PASSWORD
 
 const toggleRegisterPassword = document.getElementById(
   "toggleRegisterPassword",
@@ -82,8 +92,6 @@ if (toggleRegisterPassword && registerPassword) {
   });
 }
 
-// CONFIRM PASSWORD - SHOW / HIDE
-
 const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
 const confirmPassword = document.getElementById("confirmPassword");
 
@@ -98,8 +106,6 @@ if (toggleConfirmPassword && confirmPassword) {
     }
   });
 }
-
-// REGISTER FORM VALIDATION
 
 const registerForm = document.getElementById("registerForm");
 
@@ -125,7 +131,6 @@ if (registerForm) {
       return;
     }
 
-    // Save user information
     const user = {
       firstName: firstName,
       lastName: lastName,
@@ -142,13 +147,11 @@ if (registerForm) {
     registerForm.reset();
   });
 }
-// USER SESSION - WELCOME AND LOGOUT
 
 const loggedInUser = JSON.parse(localStorage.getItem("luxLoggedInUser"));
 const navigation = document.querySelector("nav");
 
 if (navigation && loggedInUser) {
-  // Create welcome message
   const welcome = document.createElement("span");
 
   welcome.textContent = "Welcome, " + loggedInUser.firstName + "!";
@@ -156,7 +159,6 @@ if (navigation && loggedInUser) {
 
   navigation.appendChild(welcome);
 
-  // Create logout button
   const logoutButton = document.createElement("button");
 
   logoutButton.textContent = "Logout";
@@ -164,7 +166,6 @@ if (navigation && loggedInUser) {
 
   navigation.appendChild(logoutButton);
 
-  // Logout functionality
   logoutButton.addEventListener("click", function () {
     localStorage.removeItem("luxLoggedInUser");
 
@@ -186,19 +187,22 @@ colorButtons.forEach((button) => {
   });
 });
 
-// Get the selected car from the URL
 const urlParams = new URLSearchParams(window.location.search);
-const selectedCar = urlParams.get("car");
 
-// Select the car dropdown
+const selectedCar = urlParams.get("car");
+const selectedColor = urlParams.get("color");
+
 const carDropdown = document.getElementById("selected-car");
 
-// Automatically select the car
 if (selectedCar && carDropdown) {
   carDropdown.value = selectedCar;
 }
 
-// BOOKING PRICE CALCULATION
+const colorDisplay = document.getElementById("selected-color");
+
+if (selectedColor && colorDisplay) {
+  colorDisplay.textContent = selectedColor;
+}
 
 const carPrices = {
   "Mercedes-Benz S-Class": 175,
@@ -241,8 +245,20 @@ function calculateBookingPrice() {
     return;
   }
 
-  const start = new Date(pickupDate.value + "T00:00:00");
-  const end = new Date(returnDate.value + "T00:00:00");
+  if (!isValidDate(pickupDate.value) || !isValidDate(returnDate.value)) {
+    totalDays.textContent = "Invalid dates";
+    totalPrice.textContent = "0€";
+    return;
+  }
+
+  const start = convertToDate(pickupDate.value);
+  const end = convertToDate(returnDate.value);
+  console.log("Pick-up:", pickupDate.value);
+  console.log("Return:", returnDate.value);
+  console.log("Start:", start);
+  console.log("End:", end);
+  console.log("Car:", selectedCar);
+  console.log("Price:", price);
 
   const days = Math.round((end - start) / (1000 * 60 * 60 * 24));
 
@@ -262,49 +278,43 @@ if (returnDate) returnDate.addEventListener("change", calculateBookingPrice);
 
 calculateBookingPrice();
 
-// CHECK DRIVING LICENSE EXPIRY DATE
+const today = new Date();
+today.setHours(0, 0, 0, 0);
 
-const licenseExpiry = document.getElementById("license-expiry");
+function isDateTodayOrFuture(dateValue) {
+  if (!isValidDate(dateValue)) return false;
 
-if (licenseExpiry) {
-  const today = new Date();
-  const todayString =
-    today.getFullYear() +
-    "-" +
-    String(today.getMonth() + 1).padStart(2, "0") +
-    "-" +
-    String(today.getDate()).padStart(2, "0");
-
-  licenseExpiry.min = todayString;
+  return convertToDate(dateValue) >= today;
 }
 
-// BOOKING DATE VALIDATION
-
-const today = new Date();
-const todayString =
-  today.getFullYear() +
-  "-" +
-  String(today.getMonth() + 1).padStart(2, "0") +
-  "-" +
-  String(today.getDate()).padStart(2, "0");
-
 if (pickupDate && returnDate) {
-  pickupDate.min = todayString;
-
   pickupDate.addEventListener("change", function () {
-    returnDate.min = pickupDate.value;
-
-    if (returnDate.value && returnDate.value <= pickupDate.value) {
-      returnDate.value = "";
+    if (pickupDate.value && !isDateTodayOrFuture(pickupDate.value)) {
+      alert("Pick-up date cannot be in the past!");
+      pickupDate.value = "";
     }
 
     calculateBookingPrice();
   });
 
-  returnDate.addEventListener("change", calculateBookingPrice);
-}
+  returnDate.addEventListener("change", function () {
+    if (returnDate.value && !isDateTodayOrFuture(returnDate.value)) {
+      alert("Return date cannot be in the past!");
+      returnDate.value = "";
+    }
 
-// CONFIRM BOOKING
+    if (
+      pickupDate.value &&
+      returnDate.value &&
+      convertToDate(returnDate.value) <= convertToDate(pickupDate.value)
+    ) {
+      alert("Return date must be after pick-up date!");
+      returnDate.value = "";
+    }
+
+    calculateBookingPrice();
+  });
+}
 
 const bookingForm = document.getElementById("booking-form");
 const confirmation = document.getElementById("booking-confirmation");
@@ -314,6 +324,9 @@ if (bookingForm && confirmation) {
     event.preventDefault();
 
     document.getElementById("confirm-car").textContent = carSelect.value;
+
+    document.getElementById("confirm-color").textContent =
+      selectedColor || "Not selected";
 
     document.getElementById("confirm-pickup").textContent = pickupDate.value;
 
@@ -331,8 +344,6 @@ if (bookingForm && confirmation) {
   });
 }
 
-// CONTACT FORM
-
 const contactForm = document.getElementById("contact-form");
 const contactConfirmation = document.getElementById("contact-confirmation");
 
@@ -344,5 +355,73 @@ if (contactForm && contactConfirmation) {
     contactConfirmation.hidden = false;
 
     contactConfirmation.scrollIntoView({ behavior: "smooth" });
+  });
+}
+
+const dateInputs = [
+  document.getElementById("license-expiry"),
+  document.getElementById("pickup-date"),
+  document.getElementById("return-date"),
+];
+
+dateInputs.forEach(function (input) {
+  if (!input) return;
+
+  input.addEventListener("input", function () {
+    let numbers = input.value.replace(/\D/g, "").slice(0, 8);
+
+    if (numbers.length > 4) {
+      input.value =
+        numbers.slice(0, 2) +
+        "/" +
+        numbers.slice(2, 4) +
+        "/" +
+        numbers.slice(4);
+    } else if (numbers.length > 2) {
+      input.value = numbers.slice(0, 2) + "/" + numbers.slice(2);
+    } else {
+      input.value = numbers;
+    }
+  });
+});
+
+function isValidDate(dateValue) {
+  const parts = dateValue.split("/");
+
+  if (parts.length !== 3 || parts[2].length !== 4) return false;
+
+  const day = Number(parts[0]);
+  const month = Number(parts[1]);
+  const year = Number(parts[2]);
+
+  const date = new Date(year, month - 1, day);
+
+  return (
+    date.getFullYear() === year &&
+    date.getMonth() === month - 1 &&
+    date.getDate() === day
+  );
+}
+
+function convertToDate(dateValue) {
+  const parts = dateValue.split("/");
+
+  const day = Number(parts[0]);
+  const month = Number(parts[1]);
+  const year = Number(parts[2]);
+
+  return new Date(year, month - 1, day);
+}
+
+const licenseExpiryInput = document.getElementById("license-expiry");
+
+if (licenseExpiryInput) {
+  licenseExpiryInput.addEventListener("change", function () {
+    if (!licenseExpiryInput.value) return;
+
+    if (!isDateTodayOrFuture(licenseExpiryInput.value)) {
+      alert("License expiry date cannot be in the past!");
+      licenseExpiryInput.value = "";
+    }
   });
 }
